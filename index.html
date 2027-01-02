@@ -5,27 +5,384 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>$STNK - Official Website</title>
   <style>
-    body { font-family: Arial, sans-serif; background: #0f172a; color: #ffffff; text-align: center; padding: 50px 20px; }
-    .container { max-width: 600px; margin: auto; }
-    h1 { font-size: 3rem; margin-bottom: 10px; color: #4ade80; }
-    p { font-size: 1.2rem; color: #cbd5e1; line-height: 1.6; }
-    .btn { display: inline-block; margin: 10px; padding: 14px 28px; background: #4ade80; color: #0f172a; text-decoration: none; font-weight: bold; border-radius: 8px; }
-    .btn-secondary { background: #1e293b; color: #ffffff; border: 1px solid #334155; }
-    .ca-box { background: #1e293b; padding: 12px; border-radius: 8px; font-family: monospace; margin: 20px 0; word-break: break-all; }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-snap-type: y mandatory;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #0f172a;
+      color: #ffffff;
+      line-height: 1.6;
+    }
+
+    section {
+      min-height: 100vh;
+      scroll-snap-align: start;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 60px 20px;
+      position: relative;
+    }
+
+    .container {
+      max-width: 800px;
+      width: 100%;
+      text-align: center;
+    }
+
+    /* Hero */
+    .hero h1 {
+      font-size: 3.5rem;
+      margin-bottom: 12px;
+      color: #4ade80;
+    }
+
+    .hero p {
+      font-size: 1.25rem;
+      color: #cbd5e1;
+      margin-bottom: 24px;
+    }
+
+    .ca-box {
+      background: #1e293b;
+      padding: 14px 18px;
+      border-radius: 8px;
+      font-family: monospace;
+      margin: 24px 0;
+      word-break: break-all;
+      font-size: 0.95rem;
+      border: 1px solid #334155;
+    }
+
+    .btn {
+      display: inline-block;
+      margin: 8px;
+      padding: 14px 28px;
+      background: #4ade80;
+      color: #0f172a;
+      text-decoration: none;
+      font-weight: bold;
+      border-radius: 8px;
+      transition: transform 0.15s, background 0.15s;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      background: #22c55e;
+    }
+
+    .btn-secondary {
+      background: #1e293b;
+      color: #ffffff;
+      border: 1px solid #334155;
+    }
+
+    .btn-secondary:hover {
+      background: #334155;
+    }
+
+    /* Section titles */
+    h2 {
+      font-size: 2.4rem;
+      color: #4ade80;
+      margin-bottom: 24px;
+    }
+
+    p, li {
+      color: #cbd5e1;
+      font-size: 1.1rem;
+    }
+
+    .section-content {
+      max-width: 680px;
+      margin: 0 auto;
+      text-align: left;
+    }
+
+    .section-content p {
+      margin-bottom: 18px;
+    }
+
+    /* Tokenomics cards */
+    .tokenomics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 16px;
+      margin-top: 30px;
+    }
+
+    .token-card {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 20px 16px;
+      text-align: center;
+    }
+
+    .token-card .value {
+      font-size: 1.6rem;
+      font-weight: bold;
+      color: #4ade80;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .token-card .label {
+      font-size: 0.9rem;
+      color: #94a3b8;
+    }
+
+    /* Roadmap */
+    .roadmap {
+      margin-top: 20px;
+    }
+
+    .roadmap-item {
+      background: #1e293b;
+      border-left: 4px solid #4ade80;
+      padding: 16px 20px;
+      margin-bottom: 16px;
+      border-radius: 0 8px 8px 0;
+      text-align: left;
+    }
+
+    .roadmap-item strong {
+      color: #4ade80;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    /* How to buy steps */
+    .steps {
+      counter-reset: step;
+      margin-top: 20px;
+    }
+
+    .step {
+      background: #1e293b;
+      border-radius: 10px;
+      padding: 18px 20px;
+      margin-bottom: 14px;
+      text-align: left;
+      position: relative;
+      padding-left: 70px;
+    }
+
+    .step::before {
+      counter-increment: step;
+      content: counter(step);
+      position: absolute;
+      left: 18px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 36px;
+      height: 36px;
+      background: #4ade80;
+      color: #0f172a;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 1.1rem;
+    }
+
+    /* Disclaimer */
+    .disclaimer {
+      font-size: 0.9rem;
+      color: #94a3b8;
+      background: #1e293b;
+      padding: 20px;
+      border-radius: 10px;
+      border: 1px solid #334155;
+      margin-top: 30px;
+      text-align: left;
+    }
+
+    /* Scroll hint */
+    .scroll-hint {
+      position: absolute;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: #64748b;
+      font-size: 0.9rem;
+      animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(-8px); }
+    }
+
+    .community-links {
+      margin: 30px 0;
+    }
+
+    @media (max-width: 600px) {
+      .hero h1 { font-size: 2.6rem; }
+      h2 { font-size: 1.9rem; }
+      .tokenomics-grid { grid-template-columns: 1fr 1fr; }
+    }
   </style>
 </head>
 <body>
-  <div class="container">
-    <h1>$STNK</h1>
-    <p>Welcome to the official page of $STNK</p>
-    
-        <div class="ca-box">CA: Coming Soon</div>
-        
-    <p>down below are channels that are connected to our project</p>
 
-    <a href="https://pump.fun" class="btn" target="_blank">Buy on Pump.fun</a>
-    <a href="https://x.com/stenksincome?s=11" class="btn btn-secondary" target="_blank">X (Twitter)</a>
-    <a href="https://t.me/stenk_update" class="btn btn-secondary" target="_blank">Telegram</a>
-  </div>
+  <!-- 1. HERO -->
+  <section class="hero" id="home">
+    <div class="container">
+      <h1>$STNK</h1>
+      <p>Welcome to the official page of $STNK</p>
+      
+      <div class="ca-box">CA: Coming Soon</div>
+      
+      <p style="margin-bottom: 20px; color: #94a3b8;">Channels connected to the project</p>
+
+      <a href="https://pump.fun" class="btn" target="_blank">Buy on Pump.fun</a>
+      <a href="https://x.com/stenksincome?s=11" class="btn btn-secondary" target="_blank">X (Twitter)</a>
+      <a href="https://t.me/stenk_update" class="btn btn-secondary" target="_blank">Telegram</a>
+
+      <div class="scroll-hint">↓ Scroll for more</div>
+    </div>
+  </section>
+
+  <!-- 2. ABOUT -->
+  <section id="about">
+    <div class="container">
+      <h2>About $STNK</h2>
+      <div class="section-content">
+        <p>
+          Our goal is to build a <strong>long-term coin</strong> that can create a very good situation for your finances.
+        </p>
+        <p>
+          Of course, there are risks — just like with every coin. That’s exactly why we are building a strong community and will do everything in our power to help $STNK reach its full capacity.
+        </p>
+        <p>
+          This is just the start.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. TOKENOMICS -->
+  <section id="tokenomics">
+    <div class="container">
+      <h2>Tokenomics</h2>
+      <p style="color: #94a3b8; margin-bottom: 10px;">Clean and community focused</p>
+
+      <div class="tokenomics-grid">
+        <div class="token-card">
+          <span class="value">TBA</span>
+          <span class="label">Total Supply</span>
+        </div>
+        <div class="token-card">
+          <span class="value">0%</span>
+          <span class="label">Buy / Sell Tax</span>
+        </div>
+        <div class="token-card">
+          <span class="value">LP</span>
+          <span class="label">Burned / Locked</span>
+        </div>
+        <div class="token-card">
+          <span class="value">100%</span>
+          <span class="label">Community</span>
+        </div>
+      </div>
+
+      <p style="margin-top: 28px; color: #94a3b8; font-size: 0.95rem;">
+        Final details will be shared before launch.
+      </p>
+    </div>
+  </section>
+
+  <!-- 4. ROADMAP -->
+  <section id="roadmap">
+    <div class="container">
+      <h2>Roadmap</h2>
+      <div class="roadmap">
+        <div class="roadmap-item">
+          <strong>Phase 1 — Foundation</strong>
+          Launch on Pump.fun • Build the community • Establish presence on X & Telegram
+        </div>
+        <div class="roadmap-item">
+          <strong>Phase 2 — Growth</strong>
+          Organic marketing • Stronger community engagement • Early momentum
+        </div>
+        <div class="roadmap-item">
+          <strong>Phase 3 — Expansion</strong>
+          Further development and steps toward long-term value
+        </div>
+        <div class="roadmap-item">
+          <strong>Phase 4 — Long Term</strong>
+          Continuously working so $STNK can reach its full potential
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. HOW TO BUY -->
+  <section id="howtobuy">
+    <div class="container">
+      <h2>How to Buy</h2>
+      <div class="section-content" style="margin-bottom: 24px;">
+        <p>
+          You will be able to buy $STNK on the <strong>Pump.fun</strong> app.
+        </p>
+        <p>
+          Before the launch and during the launch, every important information will be shared on our <strong>X</strong> and <strong>Telegram</strong>.
+        </p>
+      </div>
+
+      <div class="steps">
+        <div class="step">
+          <strong>Follow the official channels</strong><br>
+          Stay updated on X and Telegram for the exact launch details and CA.
+        </div>
+        <div class="step">
+          <strong>Get a Solana wallet</strong><br>
+          Use Phantom or Solflare.
+        </div>
+        <div class="step">
+          <strong>Buy on Pump.fun</strong><br>
+          Once live, go to the official $STNK page on Pump.fun and swap.
+        </div>
+        <div class="step">
+          <strong>Hold & join the community</strong><br>
+          This is just the beginning.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. COMMUNITY + DISCLAIMER -->
+  <section id="community">
+    <div class="container">
+      <h2>Join the Community</h2>
+      <p style="margin-bottom: 24px;">All important updates will be posted here first</p>
+
+      <div class="community-links">
+        <a href="https://pump.fun" class="btn" target="_blank">Buy on Pump.fun</a>
+        <a href="https://x.com/stenksincome?s=11" class="btn btn-secondary" target="_blank">X (Twitter)</a>
+        <a href="https://t.me/stenk_update" class="btn btn-secondary" target="_blank">Telegram</a>
+      </div>
+
+      <div class="disclaimer">
+        <strong style="color: #f87171;">Important</strong><br>
+        Cryptocurrency is highly risky. You can lose all the money you invest. 
+        $STNK is a community project and there are no guarantees of profit. 
+        Always do your own research (DYOR). This website is for informational purposes only and does not constitute financial advice.
+      </div>
+    </div>
+  </section>
+
 </body>
 </html>
